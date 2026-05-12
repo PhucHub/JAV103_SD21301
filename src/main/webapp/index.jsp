@@ -9,5 +9,6 @@
 </h1>
 <br/>
 <a href="hello-servlet">Hello Servlet</a>
+<a href="${pageContext.request.contextPath}/auth?action=register">Nhấn vào đây để Đăng ký</a>
 </body>
 </html>
