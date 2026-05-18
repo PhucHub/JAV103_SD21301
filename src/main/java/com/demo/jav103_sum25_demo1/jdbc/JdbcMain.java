@@ -1,4 +1,6 @@
-package com.demo.jav103_sum25_demo1.utils;
+package com.demo.jav103_sum25_demo1.jdbc;
+
+import com.demo.jav103_sum25_demo1.utils.EntityManagerUtils;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -17,6 +19,16 @@ public class JdbcMain {
             System.out.println("Failed to connect to database");
             e.printStackTrace();
         }
+
+        try (var em = EntityManagerUtils.getEntityManager()) {
+            System.out.println("Created tablesss...");
+
+
+        }catch (Exception e) {
+            System.out.println("Failed to connect to database");
+            e.printStackTrace();
+        }
+
     }
 
 }

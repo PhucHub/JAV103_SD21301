@@ -7,31 +7,25 @@ import jakarta.servlet.annotation.*;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-@WebServlet(name = "StudentServlet", value = "/StudentServlet")
+@WebServlet(value = "/StudentServlet")
 public class StudentServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        PrintWriter out = response.getWriter();
+        // 1. Lấy dữ liệu từ form
+        String firstName = request.getParameter("firstname");
+        String lastName = request.getParameter("lastname");
+        String country = request.getParameter("country");
+        // Lấy mảng các giá trị checkbox
+        String[] favouriteLang = request.getParameterValues("favouriteLang");
 
-        out.println("<html><body>");
-        out.println("The student name: " + request.getParameter("firstname") + " " + request.getParameter("lastname"));
-        out.println("<br>");
-        out.println("Country: " + request.getParameter("country"));
-        out.println("<br>");
+        // 2. Đẩy dữ liệu vào Request Attribute
+        request.setAttribute("firstName", firstName);
+        request.setAttribute("lastName", lastName);
+        request.setAttribute("country", country);
+        request.setAttribute("lang", favouriteLang);
 
-        String[] languages = request.getParameterValues("favouriteLang");
-
-        out.println("Favourite Language: ");
-        if (languages != null) {
-            for (int i = 0; i < languages.length; i++) {
-                out.println(languages[i] + (i < languages.length - 1 ? ", " : ""));
-            }
-        } else {
-            out.println("None selected");
-        }
-
-        out.println("</body></html>");
+        // 3. Chuyển hướng sang student.jsp
+        request.getRequestDispatcher("/views/student.jsp").forward(request, response);
     }
 
     @Override
